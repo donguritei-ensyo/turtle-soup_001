@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5杯の変わり種スープ 〜思い込みをほどく水平思考クイズ〜</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hiragino Maru Gothic ProN"', '"Hiragino Kaku Gothic ProN"', '"Yu Gothic"', '"Meiryo"', 'sans-serif'],
+            serif: ['"Shippori Mincho"', '"Hiragino Mincho ProN"', '"Yu Mincho"', '"MS PMincho"', 'serif'],
+          },
+          colors: {
+            mystery: {
+              950: '#131629',
+              900: '#1b203b',
+              800: '#252c52',
+              700: '#333d6e',
+              accent: '#f59e0b',
+              gold: '#fbbf24',
+              mint: '#34d399',
+              coral: '#fb7185',
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.3s ease-out forwards',
+            'slide-up': 'slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 4s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(14px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1b203b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333d6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475594;
+    }
+    body {
+      background-color: #131629;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.12) 0%, transparent 45%);
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-panel {
+      background: rgba(37, 44, 82, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-mystery-950 text-slate-100 selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- インラインSVGシンボル定義（外部アイコンフォント不要で1ファイル完結） -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+    </symbol>
+    <symbol id="icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>
+    </symbol>
+    <symbol id="icon-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+    </symbol>
+    <symbol id="icon-soup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/><path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62"/><path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+    </symbol>
+    <symbol id="icon-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </symbol>
+    <symbol id="icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>
+    </symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>
+    </symbol>
+    <symbol id="icon-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </symbol>
+    <symbol id="icon-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
+    </symbol>
+    <symbol id="icon-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/>
+    </symbol>
+    <symbol id="icon-detective" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="13" r="4"/><path d="M3 9h18"/><path d="M6 9l1.5-5h9L18 9"/><path d="M5 20a7 7 0 0 1 14 0"/>
+    </symbol>
+    <symbol id="icon-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+    </symbol>
+    <symbol id="icon-slash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" x2="19" y1="12" y2="12"/>
+    </symbol>
+    <symbol id="icon-question" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/>
+    </symbol>
+    <symbol id="icon-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+    </symbol>
+  </svg>
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-30 glass-panel border-b border-indigo-400/20 px-4 py-3 shadow-lg">
+    <div class="max-w-3xl mx-auto flex items-center justify-between">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400/25 to-pink-500/25 border border-amber-400/50 flex items-center justify-center text-amber-300 group-hover:scale-105 group-hover:rotate-3 transition-transform shadow-sm">
+          <svg class="w-5 h-5"><use href="#icon-soup"/></svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-sm sm:text-lg tracking-wide text-white group-hover:text-amber-300 transition-colors">
+            5杯の変わり種スープ
+          </h1>
+          <p class="text-[10px] sm:text-xs text-indigo-200/80 tracking-wider">〜思い込みをほどく水平思考クイズ〜</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <!-- サウンド（Web Audio自作シンセ BGM・効果音）ON/OFFボタン -->
+        <button id="sound-toggle-btn" onclick="toggleSound()" class="px-3 py-1.5 rounded-full bg-mystery-900/90 hover:bg-mystery-800 border border-indigo-400/30 text-xs text-indigo-200 hover:text-amber-300 transition-colors flex items-center gap-1.5 shadow-sm" title="BGM・効果音のON/OFF">
+          <svg id="sound-icon" class="w-4 h-4"><use href="#icon-volume-off"/></svg>
+          <span id="sound-label" class="hidden sm:inline font-medium">BGM OFF</span>
+        </button>
+        <!-- 判定モードバッジ -->
+        <div id="ai-status-badge" class="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full text-xs bg-mystery-900/90 border border-indigo-400/30 text-indigo-100" title="AI自動判定および内蔵辞書判定に対応">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>マスター待機中</span>
+        </div>
+        <button id="back-to-list-btn" onclick="goHome()" class="hidden px-3 py-1.5 rounded-full bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-xs sm:text-sm text-indigo-100 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5"><use href="#icon-list"/></svg>
+          <span>お品書きへ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテナ -->
+  <main class="flex-1 flex flex-col max-w-3xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
+
+    <!-- ==================== 1. 問題選択画面 ==================== -->
+    <section id="view-select" class="animate-fade-in space-y-6">
+      <!-- イントロバナー（ミステリアス＆少しポップなカフェ風デザイン） -->
+      <div class="rounded-3xl bg-gradient-to-br from-mystery-800 via-mystery-900 to-indigo-950 border border-amber-400/30 p-5 sm:p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute right-2 -bottom-2 text-amber-300/15 pointer-events-none animate-float">
+          <svg class="w-36 h-36"><use href="#icon-soup"/></svg>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold mb-2.5">
+          <svg class="w-3.5 h-3.5"><use href="#icon-sparkles"/></svg>
+          <span>不思議な謎解きカフェへようこそ</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-white mb-2 flex items-center gap-2">
+          <span>思い込みをほどいて、真相を味わおう</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed relative z-10">
+          ちょっと奇妙な出来事の裏に隠された「意外な真相」を解き明かしてください。<br>
+          マスターに<span class="text-amber-300 font-bold underline decoration-amber-400/50 underline-offset-4">「はい」「いいえ」「関係ありません」</span>で答えられる質問を投げかけて、謎のピースを集めましょう！
+        </p>
+        <div class="mt-4 pt-3 border-t border-indigo-400/20 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-200/80 relative z-10">
+          <span id="clear-progress-text" class="font-medium">クリア状況: 0 / 5 問</span>
+          <button onclick="confirmResetProgress()" class="text-indigo-300/70 hover:text-rose-300 underline transition-colors">
+            記録をリセット
+          </button>
+        </div>
+      </div>
+
+      <!-- 問題リスト -->
+      <div class="space-y-3">
+        <h3 class="text-xs font-bold tracking-wider text-amber-300/90 px-1 flex items-center gap-1.5">
+          <svg class="w-4 h-4"><use href="#icon-book"/></svg>
+          <span>本日のお品書き（全5杯）</span>
+        </h3>
+        <div id="problem-list" class="grid grid-cols-1 gap-3.5">
+          <!-- JSで動的にカードを生成 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. プレイ画面 ==================== -->
+    <section id="view-play" class="hidden flex-1 flex flex-col h-full">
+
+      <!-- 上部固定：問題文カード（折りたたみ可能） -->
+      <div class="sticky top-[65px] z-20 mb-3 rounded-3xl glass-panel border border-amber-400/35 shadow-xl overflow-hidden transition-all">
+        <div onclick="toggleProblemBox()" class="px-4 py-3 bg-mystery-800/95 flex items-center justify-between cursor-pointer select-none hover:bg-mystery-700/80 transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="play-difficulty" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40 shrink-0">★☆☆</span>
+            <h2 id="play-title" class="font-bold text-sm sm:text-base text-white truncate">問題タイトル</h2>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 ml-2">
+            <span id="play-cleared-tag" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 flex items-center gap-1">
+              <svg class="w-3 h-3"><use href="#icon-check"/></svg>解決済
+            </span>
+            <span id="play-attempt-tag" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-950/90 text-indigo-200 border border-indigo-400/30">
+              挑戦 1回目
+            </span>
+            <button type="button" class="w-7 h-7 rounded-full bg-indigo-950/80 text-indigo-200 hover:text-white flex items-center justify-center">
+              <svg id="problem-collapse-icon" class="w-3.5 h-3.5 transition-transform duration-200"><use href="#icon-chevron-up"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="problem-body-wrapper" class="px-4 py-3.5 bg-mystery-900/95 border-t border-indigo-400/20 transition-all">
+          <p id="play-statement" class="font-serif text-sm sm:text-base text-slate-100 leading-relaxed whitespace-pre-line">
+            問題文がここに表示されます。
+          </p>
+        </div>
+      </div>
+
+      <!-- アクションツールバー（ヒント・真相回答・ギブアップ） -->
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <button id="btn-hint" onclick="openHintModal()" class="p-2.5 rounded-2xl bg-mystery-800 hover:bg-mystery-700 border border-indigo-400/30 text-xs sm:text-sm font-bold text-amber-300 flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
+          <svg class="w-4 h-4 shrink-0"><use href="#icon-bulb"/></svg>
+          <span>ヒント <span id="hint-count-badge" class="text-[11px] opacity-85">(0/2)</span></span>
+        </button>
+        <button id="btn-solve" onclick="openSolveModal()" class="p-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-mystery-950 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20 transition-all active:scale-95">
+          <svg class="w-4 h-4 shrink-0"><use href="#icon-key"/></svg>
+          <span>真相を回答</span>
+        </button>
+        <button id="btn-giveup" onclick="openGiveupModal()" class="p-2.5 rounded-2xl bg-mystery-800 hover:bg-rose-950/70 border border-indigo-400/30 hover:border-rose-400/50 text-xs sm:text-sm font-bold text-indigo-200 hover:text-rose-200 flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
+          <svg class="w-4 h-4 shrink-0"><use href="#icon-flag"/></svg>
+          <span>ギブアップ</span>
+        </button>
+      </div>
+
+      <!-- チャットログエリア -->
+      <div id="chat-log" class="flex-1 min-h-[260px] max-h-[55vh] sm:max-h-[58vh] overflow-y-auto rounded-3xl bg-mystery-900/75 border border-indigo-400/20 p-3.5 sm:p-4 space-y-3.5 mb-3 scroll-smooth shadow-inner">
+        <!-- メッセージがここに挿入される -->
+      </div>
+
+      <!-- クイック質問サジェスト（初心者サポート） -->
+      <div id="quick-questions" class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-1 no-scrollbar">
+        <span class="text-[11px] text-amber-300/90 font-medium shrink-0 mr-1 flex items-center gap-1">
+          <svg class="w-3.5 h-3.5"><use href="#icon-sparkles"/></svg>質問例:
+        </span>
+        <button type="button" onclick="fillQuestion('登場人物は人間だけですか？')" class="shrink-0 px-3 py-1 rounded-full bg-mystery-800 hover:bg-mystery-700 border border-indigo-400/30 text-[11px] text-indigo-100 transition-colors">登場人物は人間だけ？</button>
+        <button type="button" onclick="fillQuestion('事件や事故が関係していますか？')" class="shrink-0 px-3 py-1 rounded-full bg-mystery-800 hover:bg-mystery-700 border border-indigo-400/30 text-[11px] text-indigo-100 transition-colors">事件や事故が関係？</button>
+        <button type="button" onclick="fillQuestion('登場人物の職業が重要ですか？')" class="shrink-0 px-3 py-1 rounded-full bg-mystery-800 hover:bg-mystery-700 border border-indigo-400/30 text-[11px] text-indigo-100 transition-colors">職業が重要？</button>
+        <button type="button" onclick="fillQuestion('言葉の勘違いや思い込みがありますか？')" class="shrink-0 px-3 py-1 rounded-full bg-mystery-800 hover:bg-mystery-700 border border-indigo-400/30 text-[11px] text-indigo-100 transition-colors">勘違い・思い込みがある？</button>
+      </div>
+
+      <!-- 質問入力フォーム -->
+      <form id="question-form" onsubmit="handleQuestionSubmit(event)" class="sticky bottom-2 z-20 glass-panel rounded-full p-1.5 pl-4 border border-indigo-400/35 shadow-2xl flex items-center gap-2">
+        <input
+          type="text"
+          id="question-input"
+          placeholder="「はい/いいえ」で答えられる質問を入力..."
+          autocomplete="off"
+          class="flex-1 bg-transparent py-2 text-sm sm:text-base text-white placeholder-indigo-300/50 focus:outline-none"
+        >
+        <button
+          type="submit"
+          id="send-btn"
+          class="px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 disabled:from-slate-700 disabled:to-slate-700 disabled:text-slate-400 text-mystery-950 font-extrabold text-sm flex items-center gap-1.5 transition-all shrink-0 active:scale-95 shadow-md"
+        >
+          <span>質問する</span>
+          <svg class="w-3.5 h-3.5"><use href="#icon-send"/></svg>
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ==================== モーダル群 ==================== -->
+
+  <!-- 1. ヒントモーダル -->
+  <div id="modal-hint" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+    <div class="bg-mystery-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-serif font-bold text-lg text-amber-400 flex items-center gap-2">
+          <svg class="w-5 h-5"><use href="#icon-bulb"/></svg>
+          <span>推理のヒント</span>
+        </h3>
+        <button onclick="closeModal('modal-hint')" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+          <svg class="w-4 h-4"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+
+      <div id="hint-list-container" class="space-y-3">
+        <!-- JSでヒント1・ヒント2を描画 -->
+      </div>
+
+      <div class="pt-2 flex justify-end gap-2">
+        <button id="unlock-next-hint-btn" onclick="unlockNextHint()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-mystery-950 font-bold text-sm transition-colors">
+          次のヒントを解放する
+        </button>
+        <button onclick="closeModal('modal-hint')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition-colors">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 真相回答モーダル -->
+  <div id="modal-solve" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+    <div class="bg-mystery-900 border border-amber-500/40 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-serif font-bold text-lg text-amber-400 flex items-center gap-2">
+          <svg class="w-5 h-5"><use href="#icon-key"/></svg>
+          <span>真相を推理する</span>
+        </h3>
+        <button onclick="closeModal('modal-solve')" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+          <svg class="w-4 h-4"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        なぜそのような状況になったのか、あなたの推理を文章で入力してください。（要点が合っていれば正解となります）
+      </p>
+
+      <textarea
+        id="solve-input"
+        rows="4"
+        placeholder="例：男は〇〇だったため、△△だと勘違いして..."
+        class="w-full rounded-xl bg-mystery-950 border border-slate-700 focus:border-amber-500 p-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none resize-none"
+      ></textarea>
+
+      <div id="solve-feedback" class="hidden rounded-xl p-3 text-sm leading-relaxed"></div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button onclick="closeModal('modal-solve')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm transition-colors">
+          キャンセル
+        </button>
+        <button id="submit-solve-btn" onclick="submitSolution()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-mystery-950 font-bold text-sm flex items-center gap-2 shadow-lg transition-all">
+          <svg class="w-4 h-4"><use href="#icon-check"/></svg>
+          <span>この推理で判定する</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ギブアップ確認モーダル -->
+  <div id="modal-giveup" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+    <div class="bg-mystery-900 border border-rose-500/30 rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 text-center">
+      <div class="w-12 h-12 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6"><use href="#icon-flag"/></svg>
+      </div>
+      <h3 class="font-serif font-bold text-lg text-slate-100">ギブアップしますか？</h3>
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+        諦めてこの事件の【真相】を表示します。<br>（クリア済みバッジは付与されません）
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button onclick="closeModal('modal-giveup')" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition-colors">
+          まだ考える
+        </button>
+        <button onclick="executeGiveup()" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold transition-colors">
+          真相を見る
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 真相発表（クリア／ギブアップ）モーダル -->
+  <div id="modal-truth" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
+    <div class="bg-gradient-to-b from-mystery-800 to-mystery-950 border border-amber-500/50 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 relative overflow-hidden">
+      <div id="truth-badge-header" class="text-center space-y-2">
+        <!-- JSで「真相解明！」または「真相開示」を表示 -->
+      </div>
+
+      <div class="rounded-xl bg-mystery-950/90 border border-amber-500/25 p-4 sm:p-5 space-y-2">
+        <div class="text-xs font-bold tracking-widest text-amber-400 uppercase flex items-center gap-1.5">
+          <svg class="w-4 h-4"><use href="#icon-scroll"/></svg>
+          <span>事件の真相</span>
+        </div>
+        <p id="truth-full-text" class="font-serif text-sm sm:text-base text-slate-100 leading-loose whitespace-pre-line">
+          真相の全文がここに表示されます。
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <button onclick="closeModal('modal-truth')" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition-colors">
+          チャット履歴を見返す
+        </button>
+        <button onclick="closeModal('modal-truth'); goHome();" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-mystery-950 text-sm font-bold transition-colors">
+          次の問題を選ぶ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 記録リセット確認モーダル -->
+  <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+    <div class="bg-mystery-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5 text-center space-y-4">
+      <h3 class="font-serif font-bold text-base text-slate-100">プレイ記録をリセットしますか？</h3>
+      <p class="text-xs text-slate-400">すべての問題のクリア状態と挑戦回数がリセットされます。</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeModal('modal-reset')" class="py-2 rounded-xl bg-slate-800 text-slate-300 text-sm">キャンセル</button>
+        <button onclick="executeResetProgress()" class="py-2 rounded-xl bg-rose-600 text-white text-sm font-bold">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast-msg" class="px-4 py-2 rounded-full bg-slate-800 border border-amber-500/40 text-xs sm:text-sm text-amber-200 shadow-xl"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 問題データ定義（後から問題を追加しやすい配列構造）
+    // =========================================================================
+    const PROBLEMS = [
+      {
+        id: "prob_01",
+        title: "甘い劇薬",
+        difficulty: "★☆☆",
+        statement: "「これは毒まんじゅうだ」と友人から手渡された男は、それを知っていながら笑顔で食べ始めた。一体なぜ？",
+        truth: "友人が渡したのは、熱海温泉の名物土産である「毒まんじゅう（ドクダミ入りのまんじゅう）」だったから。友人は物騒な商品名でちょっとしたジョークを言っただけで、中身は普通のおいしいおまんじゅうだと知っていた男は、お土産として喜んで食べた。",
+        hints: [
+          "2人の関係はとても良好で、これは日常のほのぼのとしたおやつの一コマです。",
+          "「毒まんじゅう」は商品名です。"
+        ],
+        solutionKeywords: ["商品名", "土産", "お土産", "ドクダミ", "熱海", "ジョーク", "冗談", "普通のおまんじゅう", "普通のまんじゅう"],
+        faq: [
+          { keywords: ["商品名", "名前", "銘菓", "土産", "お土産", "ドクダミ", "熱海"], answer: "はい", note: "その通り！実は有名な温泉土産の商品名です。" },
+          { keywords: ["毒は入っている", "毒が入", "本当に毒", "致死", "危険"], answer: "いいえ", note: "体に害のある本物の毒は一切入っていません。" },
+          { keywords: ["死のうとしている", "自殺", "命"], answer: "いいえ", note: "物騒な話ではなく、平和なおやつタイムです。" },
+          { keywords: ["罰ゲーム", "賭け", "無理やり"], answer: "いいえ", note: "美味しいお土産として喜んで食べています。" },
+          { keywords: ["友人", "仲", "ジョーク", "冗談"], answer: "はい", note: "仲の良い友人のちょっとした冗談でした。" }
+        ]
+      },
+      {
+        id: "prob_02",
+        title: "４つの耳を持つ人々",
+        difficulty: "★☆☆",
+        statement: "初めてその場所を訪れた男は、周囲に「耳が4つある人」ばかりがいる光景を見て驚いたが、すぐに自分も同じ姿になった。一体なぜ？",
+        truth: "男が訪れたのは「東京ディズニーリゾート」だったから。\n「耳が4つ」とは、人間本来の耳（2つ）と、来場者が頭につけているミッキーマウスなどのカチューシャの耳（2つ）を合わせた数のこと。最初は周囲の雰囲気に驚いた男だったが、自分も現地のショップでキャラクターの耳つきカチューシャを購入して着けたため、同じく「耳が4つある人」になった。",
+        hints: [
+          "ホラーやSFではありません。現実の日本にある、とても楽しくて平和な場所での出来事です。",
+          "男は、ある『ファッションアイテム』を身につけたことで耳が4つになりました。"
+        ],
+        solutionKeywords: ["ディズニー", "カチューシャ", "ミッキー", "テーマパーク", "遊園地", "耳つき", "つけ耳"],
+        faq: [
+          { keywords: ["人間ですか", "人間だけ", "普通の人"], answer: "はい", note: "そこにいるのは全員ふつうの人間です。" },
+          { keywords: ["お金を払って", "買", "購入", "ショップ"], answer: "はい", note: "現地のショップでお金を払って身につけました。" },
+          { keywords: ["日本にありますか", "日本", "東京"], answer: "はい", note: "日本にあるとても有名な人気スポットです。" },
+          { keywords: ["帽子", "ヘアアクセサリー", "カチューシャ", "ファッション", "ディズニー", "ミッキー"], answer: "はい", note: "まさにそれ！キャラクターの耳つきカチューシャのことです。" },
+          { keywords: ["肉体の一部", "生えている", "本物の耳"], answer: "いいえ", note: "追加の2つの耳は後から頭に着けたアイテムです。" },
+          { keywords: ["手術"], answer: "いいえ", note: "医療機関ではありません。" },
+          { keywords: ["薬を飲みましたか", "薬"], answer: "いいえ", note: "ファンタジーやSFの薬ではありません。" }
+        ]
+      },
+      {
+        id: "prob_03",
+        title: "幻の砂漠",
+        difficulty: "★★☆",
+        statement: "探検家の男は、世界最大の砂漠のど真ん中で、野生のペンギンの群れに遭遇した。男が驚くこともなくカメラを向けたのはなぜ？",
+        truth: "男がいたのは「南極大陸」だったから。\n「砂漠」とは砂地のことではなく、年間降水量が極端に少ない（250mm未満などの）乾燥地帯を指す言葉。南極大陸は降水量が非常に少ないため、定義上はサハラ砂漠よりも広い「世界最大の砂漠」であり、そこには野生のペンギンが生息している。そのため、探検家の男にとっては当たり前の光景だった。",
+        hints: [
+          "この話は現代の地球で起きた、まったく普通の出来事です。",
+          "『砂漠』という言葉のイメージを一度リセットしてみてください。理科や地理の定義がカギです。"
+        ],
+        solutionKeywords: ["南極", "降水量", "雨が少ない", "乾燥", "氷", "雪"],
+        faq: [
+          { keywords: ["南極", "南極大陸"], answer: "はい", note: "大正解の核心です！男がいたのは南極大陸でした。" },
+          { keywords: ["サハラ砂漠", "サハラ"], answer: "いいえ", note: "サハラ砂漠よりもさらに広い「世界最大の砂漠」です。" },
+          { keywords: ["アフリカ"], answer: "いいえ", note: "アフリカ大陸ではありません。" },
+          { keywords: ["砂が広がっていますか", "一面、砂", "砂地", "砂だらけ"], answer: "いいえ", note: "一面を覆っているのは砂ではなく氷と雪です。" },
+          { keywords: ["とても暑い", "暑い場所", "灼熱"], answer: "いいえ", note: "むしろ地球上で最も寒い場所の一つです。" },
+          { keywords: ["連れてこられましたか", "迷い込みましたか", "飼育", "脱走"], answer: "いいえ", note: "ペンギンはもともとそこに生息している野生の群れです。" }
+        ]
+      },
+      {
+        id: "prob_04",
+        title: "三度の制止",
+        difficulty: "★★★",
+        statement: "旅先で遠くに立つ人影を見つけた男は、そばにいた人に「あの人は何をしているのですか？」と尋ねたが、「シー、シー、シー」と3回言われただけだった。遠くの人は一体何をしていた？",
+        truth: "海を見ていた。\n英語圏の国を旅していた男は、遠くに立つ女性を見て現地の人に英語で質問した。しかし男が英語に不慣れだと気づいた現地の人は、分かりやすいように単語を区切って「She（彼女）、see（見る）、sea（海）」とゆっくり答えてくれた。それが男の耳には「シー、シー、シー」と3回言われたように聞こえたのだった。",
+        hints: [
+          "男が旅行していたのは日本ではありません。その国で使われている『言語』がカギです。",
+          "相手は質問にちゃんと答えてくれています。『シー』『シー』『シー』は、それぞれ別の意味を持つ3つの英単語です。"
+        ],
+        solutionKeywords: ["海を見て", "海を眺め", "She", "see", "sea", "英語", "彼女"],
+        faq: [
+          { keywords: ["英語の単語", "英語", "英単語"], answer: "はい", note: "その通り！同じ発音に聞こえる3つの英単語でした。" },
+          { keywords: ["女性", "女の人", "彼女"], answer: "はい", note: "遠くに立っていたのは女性（She）でした。" },
+          { keywords: ["何かを見て", "見ていましたか", "眺め"], answer: "はい", note: "遠くの女性はある景色を見て（see）いました。" },
+          { keywords: ["海を見て", "海"], answer: "はい", note: "まさにその通り！海（sea）を見ていました。" },
+          { keywords: ["She", "see", "sea"], answer: "はい", note: "完璧です！「She, see, sea」と単語ごとに答えてくれていました。" },
+          { keywords: ["静かにしろ", "黙れ", "しっ", "制止"], answer: "いいえ", note: "静かにするよう注意されたわけではありません。" },
+          { keywords: ["すべて同じ意味", "同じ単語"], answer: "いいえ", note: "3回ともそれぞれ違う意味の単語です。" },
+          { keywords: ["日本語で会話", "日本語"], answer: "いいえ", note: "英語圏の現地の人と英語でやり取りしていました。" },
+          { keywords: ["日本ですか", "日本"], answer: "いいえ", note: "海外（英語圏）での出来事です。" }
+        ]
+      },
+      {
+        id: "prob_05",
+        title: "悲劇の配達員",
+        difficulty: "★★★",
+        statement: "男は、自分の家に食べ物を届けに来た相手を、一言も交わさず銃で撃った。一体なぜ？",
+        truth: "これは童話『ごんぎつね』の結末のシーンだから。\n「男」は兵十、「食べ物を届けに来た相手」はキツネのごん。以前イタズラをした罪滅ぼしとして、毎日こっそり栗やまつたけを届けていたごんだったが、それに気づかない兵十は「またイタズラをしに家へ入り込んだ」と勘違いし、火縄銃でごんを撃ってしまった。",
+        hints: [
+          "現代の事件ではありません。また、届けに来た相手は人間ではありません。",
+          "誰もが小学校の国語の教科書で一度は読んだことがある、少し切ない物語のラストシーンです。"
+        ],
+        solutionKeywords: ["ごんぎつね", "ごん狐", "兵十", "キツネ", "狐", "きつね", "栗", "まつたけ", "イタズラ", "いたずら", "罪滅ぼし"],
+        faq: [
+          { keywords: ["知り合い", "顔見知り", "以前から"], answer: "はい", note: "以前から互いの存在を知っていました。" },
+          { keywords: ["悪意", "イタズラ", "いたずら", "盗み", "勘違い"], answer: "はい", note: "男は相手がまたイタズラをしに来たと思い込んでしまいました。" },
+          { keywords: ["死んで", "死に", "大怪我", "命を"], answer: "はい", note: "火縄銃で撃たれ、悲しい結末を迎えます。" },
+          { keywords: ["物語", "童話", "小説", "教科書", "ごんぎつね", "元ネタ"], answer: "はい", note: "新美南吉の名作童話の有名なラストシーンです。" },
+          { keywords: ["人間ですか", "人間"], answer: "いいえ", note: "食べ物を届けていたのは人間ではなく動物（キツネ）です。" },
+          { keywords: ["宅配便", "ウーバーイーツ", "配達員", "仕事"], answer: "いいえ", note: "現代の配達サービスではありません。" },
+          { keywords: ["毒が入", "毒"], answer: "いいえ", note: "届けられたのは山の恵み（栗やまつたけ）です。" },
+          { keywords: ["実話", "現実の出来事"], answer: "いいえ", note: "フィクション（童話）の中の出来事です。" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. アプリケーション状態管理
+    // =========================================================================
+    const STORAGE_KEY_CLEARED = 'umigame_5soups_cleared_v1';
+    const STORAGE_KEY_ATTEMPTS = 'umigame_5soups_attempts_v1';
+    let clearedIds = JSON.parse(localStorage.getItem(STORAGE_KEY_CLEARED) || '[]');
+    let attemptCounts = JSON.parse(localStorage.getItem(STORAGE_KEY_ATTEMPTS) || '{}');
+    let currentProblem = null;
+    let unlockedHintsCount = 0;
+    let isProblemCollapsed = false;
+    let isProcessing = false;
+    let chatHistory = [];
+
+    // =========================================================================
+    // 2.5 純粋Web Audio API サウンドエンジン（外部ファイル一切不要の1ファイル完結型）
+    // =========================================================================
+    let isSoundEnabled = false;
+    let audioCtx = null;
+    let masterGain = null;
+    let bgmTimerId = null;
+    let bgmBarIndex = 0;
+    let bgmStepIndex = 0;
+
+    // 音名から周波数(Hz)への変換テーブル
+    const NOTE_FREQS = {
+      'A2': 110.00, 'B2': 123.47, 'C3': 130.81, 'D2': 73.42, 'E2': 82.41, 'E3': 164.81, 'F2': 87.31,
+      'F3': 174.61, 'G#3': 207.65, 'A3': 220.00, 'B3': 246.94,
+      'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'G4': 392.00, 'G#4': 415.30, 'A4': 440.00, 'B4': 493.88,
+      'C5': 523.25, 'E5': 659.25, 'G5': 783.99, 'A5': 880.00, 'C6': 1046.50, 'E6': 1318.51
+    };
+
+    // Am - Fmaj7 - Dm7 - E7 の落ち着いたミステリー進行
+    const BGM_PROGRESSION = [
+      { chord: ['A2', 'E3'], notes: ['A3', 'C4', 'E4', 'B4', 'C5', 'E4', 'C4', 'B3'] },
+      { chord: ['F2', 'C3'], notes: ['A3', 'C4', 'E4', 'G4', 'A4', 'G4', 'E4', 'C4'] },
+      { chord: ['D2', 'A2'], notes: ['F3', 'A3', 'C4', 'E4', 'F4', 'E4', 'C4', 'A3'] },
+      { chord: ['E2', 'B2'], notes: ['G#3', 'B3', 'D4', 'E4', 'G#4', 'E4', 'D4', 'B3'] }
+    ];
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.85;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    /**
+     * 単音を柔らかく鳴らすシンセ関数（外部音源不要）
+     */
+    function playSynthTone(freq, { type = 'sine', attack = 0.02, decay = 0.3, duration = 0.4, volume = 0.12, delay = 0 } = {}) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + attack);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + attack + decay + duration);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      osc.stop(now + attack + decay + duration + 0.05);
+    }
+
+    function startBgmLoop() {
+      stopBgmLoop();
+      const stepMs = 395; // 約76BPMの8分音符間隔
+
+      const tick = () => {
+        if (!isSoundEnabled) return;
+        const bar = BGM_PROGRESSION[bgmBarIndex];
+
+        // 小節頭で低音アンビエントパッドを鳴らす
+        if (bgmStepIndex === 0) {
+          bar.chord.forEach(noteName => {
+            if (NOTE_FREQS[noteName]) {
+              playSynthTone(NOTE_FREQS[noteName], {
+                type: 'triangle',
+                attack: 0.4,
+                decay: 1.4,
+                duration: 1.5,
+                volume: 0.035
+              });
+            }
+          });
+        }
+
+        // ピアノ風の静かなアルペジオメロディ
+        const melodyNote = bar.notes[bgmStepIndex];
+        if (NOTE_FREQS[melodyNote]) {
+          playSynthTone(NOTE_FREQS[melodyNote], {
+            type: 'sine',
+            attack: 0.03,
+            decay: 0.45,
+            duration: 0.4,
+            volume: 0.06
+          });
+        }
+
+        bgmStepIndex++;
+        if (bgmStepIndex >= bar.notes.length) {
+          bgmStepIndex = 0;
+          bgmBarIndex = (bgmBarIndex + 1) % BGM_PROGRESSION.length;
+        }
+      };
+
+      tick();
+      bgmTimerId = setInterval(tick, stepMs);
+    }
+
+    function stopBgmLoop() {
+      if (bgmTimerId !== null) {
+        clearInterval(bgmTimerId);
+        bgmTimerId = null;
+      }
+    }
+
+    function toggleSound() {
+      const iconUse = document.querySelector('#sound-icon use');
+      const label = document.getElementById('sound-label');
+      const btn = document.getElementById('sound-toggle-btn');
+
+      if (!isSoundEnabled) {
+        try {
+          ensureAudioContext();
+          isSoundEnabled = true;
+          startBgmLoop();
+
+          iconUse.setAttribute('href', '#icon-volume-on');
+          document.getElementById('sound-icon').classList.add('text-amber-400');
+          label.textContent = 'BGM ON';
+          btn.classList.add('border-amber-500/40', 'text-amber-300');
+          playSE('click');
+          showToast('ミステリーBGMと効果音をONにしました');
+        } catch (err) {
+          showToast('音声の再生を開始できませんでした');
+        }
+      } else {
+        isSoundEnabled = false;
+        stopBgmLoop();
+
+        iconUse.setAttribute('href', '#icon-volume-off');
+        document.getElementById('sound-icon').classList.remove('text-amber-400');
+        label.textContent = 'BGM OFF';
+        btn.classList.remove('border-amber-500/40', 'text-amber-300');
+        showToast('サウンドをOFFにしました');
+      }
+    }
+
+    function playSE(type) {
+      if (!isSoundEnabled) return;
+      try {
+        ensureAudioContext();
+        switch (type) {
+          case 'click':
+            playSynthTone(NOTE_FREQS['E5'], { attack: 0.005, decay: 0.08, duration: 0.05, volume: 0.1 });
+            break;
+          case 'send':
+            playSynthTone(NOTE_FREQS['A4'], { attack: 0.01, decay: 0.12, duration: 0.08, volume: 0.1 });
+            playSynthTone(NOTE_FREQS['E5'], { attack: 0.01, decay: 0.16, duration: 0.1, volume: 0.1, delay: 0.06 });
+            break;
+          case 'yes':
+            playSynthTone(NOTE_FREQS['C5'], { attack: 0.01, decay: 0.15, duration: 0.1, volume: 0.14 });
+            playSynthTone(NOTE_FREQS['G5'], { attack: 0.01, decay: 0.28, duration: 0.2, volume: 0.15, delay: 0.09 });
+            break;
+          case 'no':
+            playSynthTone(NOTE_FREQS['D4'], { type: 'triangle', attack: 0.01, decay: 0.18, duration: 0.1, volume: 0.14 });
+            playSynthTone(NOTE_FREQS['G#3'], { type: 'triangle', attack: 0.01, decay: 0.3, duration: 0.2, volume: 0.14, delay: 0.11 });
+            break;
+          case 'neutral':
+            playSynthTone(NOTE_FREQS['E4'], { attack: 0.01, decay: 0.2, duration: 0.12, volume: 0.11 });
+            break;
+          case 'hint':
+            playSynthTone(NOTE_FREQS['B4'], { attack: 0.01, decay: 0.15, duration: 0.1, volume: 0.12 });
+            playSynthTone(NOTE_FREQS['E5'], { attack: 0.01, decay: 0.15, duration: 0.1, volume: 0.12, delay: 0.08 });
+            playSynthTone(NOTE_FREQS['A5'], { attack: 0.01, decay: 0.32, duration: 0.25, volume: 0.14, delay: 0.16 });
+            break;
+          case 'clear':
+            ['A4', 'C5', 'E5'].forEach(n => playSynthTone(NOTE_FREQS[n], { attack: 0.02, decay: 0.25, duration: 0.15, volume: 0.1 }));
+            ['C5', 'E5', 'A5'].forEach(n => playSynthTone(NOTE_FREQS[n], { attack: 0.02, decay: 0.25, duration: 0.15, volume: 0.11, delay: 0.16 }));
+            ['E5', 'A5', 'C6', 'E6'].forEach(n => playSynthTone(NOTE_FREQS[n], { attack: 0.03, decay: 0.7, duration: 0.6, volume: 0.12, delay: 0.34 }));
+            break;
+          case 'giveup':
+            ['A3', 'E4'].forEach(n => playSynthTone(NOTE_FREQS[n], { type: 'triangle', attack: 0.03, decay: 0.4, duration: 0.3, volume: 0.12 }));
+            ['F3', 'C4'].forEach(n => playSynthTone(NOTE_FREQS[n], { type: 'triangle', attack: 0.03, decay: 0.6, duration: 0.5, volume: 0.12, delay: 0.32 }));
+            break;
+        }
+      } catch (e) {
+        // 再生エラー無視
+      }
+    }
+
+    // =========================================================================
+    // 3. 初期化 & 画面遷移
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProblemList();
+    });
+
+    function saveProgressState() {
+      localStorage.setItem(STORAGE_KEY_CLEARED, JSON.stringify(clearedIds));
+      localStorage.setItem(STORAGE_KEY_ATTEMPTS, JSON.stringify(attemptCounts));
+    }
+
+    function renderProblemList() {
+      const container = document.getElementById('problem-list');
+      const progressText = document.getElementById('clear-progress-text');
+      progressText.textContent = `クリア状況: ${clearedIds.length} / ${PROBLEMS.length} 問`;
+
+      container.innerHTML = PROBLEMS.map((prob, index) => {
+        const isCleared = clearedIds.includes(prob.id);
+        const attempts = attemptCounts[prob.id] || 0;
+        return `
+          <div onclick="startProblem('${prob.id}')" class="group cursor-pointer rounded-3xl bg-mystery-900/90 hover:bg-mystery-800 border ${isCleared ? 'border-emerald-400/50' : 'border-indigo-400/25 hover:border-amber-400/60'} p-4 sm:p-5 transition-all duration-200 shadow-md hover:shadow-amber-500/10 hover:-translate-y-0.5 flex items-center justify-between gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-200">第${index + 1}杯</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30">${prob.difficulty}</span>
+                ${isCleared ? `
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5"><use href="#icon-check-circle"/></svg> クリア済
+                  </span>
+                ` : `
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-950/90 text-indigo-300/80 border border-indigo-400/20">
+                    未解決
+                  </span>
+                `}
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-950/70 text-indigo-200/80 border border-indigo-400/20 flex items-center gap-1">
+                  <svg class="w-3 h-3 opacity-80"><use href="#icon-rotate"/></svg>挑戦 ${attempts}回
+                </span>
+              </div>
+              <h4 class="font-bold text-base sm:text-lg text-white group-hover:text-amber-300 transition-colors truncate">
+                ${escapeHtml(prob.title)}
+              </h4>
+              <p class="text-xs text-indigo-200/75 line-clamp-1">
+                ${escapeHtml(prob.statement.replace(/\n/g, ' '))}
+              </p>
+            </div>
+            <div class="w-10 h-10 rounded-2xl bg-indigo-950/90 group-hover:bg-amber-400 group-hover:text-mystery-950 text-indigo-200 border border-indigo-400/25 flex items-center justify-center shrink-0 transition-colors">
+              <svg class="w-4 h-4"><use href="#icon-chevron-right"/></svg>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startProblem(problemId) {
+      const prob = PROBLEMS.find(p => p.id === problemId);
+      if (!prob) return;
+      playSE('click');
+
+      currentProblem = prob;
+      unlockedHintsCount = 0;
+      isProblemCollapsed = false;
+      chatHistory = [];
+
+      // 挑戦回数をインクリメントして保存
+      attemptCounts[prob.id] = (attemptCounts[prob.id] || 0) + 1;
+      saveProgressState();
+
+      // UI更新
+      document.getElementById('view-select').classList.add('hidden');
+      document.getElementById('view-play').classList.remove('hidden');
+      document.getElementById('back-to-list-btn').classList.remove('hidden');
+
+      document.getElementById('play-difficulty').textContent = prob.difficulty;
+      document.getElementById('play-title').textContent = prob.title;
+      document.getElementById('play-statement').textContent = prob.statement;
+      document.getElementById('play-attempt-tag').textContent = `挑戦 ${attemptCounts[prob.id]}回目`;
+
+      const clearedTag = document.getElementById('play-cleared-tag');
+      if (clearedIds.includes(prob.id)) {
+        clearedTag.classList.remove('hidden');
+      } else {
+        clearedTag.classList.add('hidden');
+      }
+
+      // 問題文ボックスを開く状態にリセット
+      document.getElementById('problem-body-wrapper').classList.remove('hidden');
+      document.getElementById('problem-collapse-icon').style.transform = 'rotate(0deg)';
+      updateHintBadge();
+
+      // 初期システムメッセージ
+      const chatLog = document.getElementById('chat-log');
+      chatLog.innerHTML = '';
+      appendChatMessage({
+        role: 'system',
+        text: `事件ファイル「${prob.title}」を開始しました。「はい」「いいえ」で答えられる質問を入力してください。`
+      });
+
+      setTimeout(() => {
+        document.getElementById('question-input').focus();
+      }, 100);
+    }
+
+    function goHome() {
+      currentProblem = null;
+      document.getElementById('view-play').classList.add('hidden');
+      document.getElementById('back-to-list-btn').classList.add('hidden');
+      document.getElementById('view-select').classList.remove('hidden');
+      renderProblemList();
+    }
+
+    function toggleProblemBox() {
+      isProblemCollapsed = !isProblemCollapsed;
+      const wrapper = document.getElementById('problem-body-wrapper');
+      const icon = document.getElementById('problem-collapse-icon');
+      if (isProblemCollapsed) {
+        wrapper.classList.add('hidden');
+        icon.style.transform = 'rotate(180deg)';
+      } else {
+        wrapper.classList.remove('hidden');
+        icon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function fillQuestion(text) {
+      const input = document.getElementById('question-input');
+      input.value = text;
+      input.focus();
+    }
+
+    // =========================================================================
+    // 4. Gemini API 連携 & フォールバック判定ロジック
+    // =========================================================================
+    async function callGeminiWithRetry(payload, maxRetries = 2) {
+      const apiKey = ""; // 実行環境から自動注入される
+      // 指示されたモデル gemini-2.5-flash を優先使用
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+          }
+
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("Empty response from Gemini");
+          return text;
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise(res => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    /**
+     * プレイヤーの質問を判定する（Gemini API + キーワードフォールバック）
+     */
+    async function evaluateQuestion(question) {
+      const systemInstruction = `あなたは水平思考クイズ（ウミガメのスープ）の出題者（ゲームマスター）です。
+提供された【問題文】と【真相】を完全に把握した上で、プレイヤーからの質問に対して厳密かつ簡潔に答えてください。
+
+# 判定ルール
+1. 質問が「はい」「いいえ」で答えられる形式の場合、真相に照らし合わせて以下のいずれかを判定（verdict）に選んでください：
+   - 「はい」
+   - 「いいえ」
+   - 「関係ありません」（真相の核心に影響しない、またはどちらとも言えない場合）
+2. 質問が「誰が？」「なぜ？」「どこで？」のようなオープンクエスチョンや意味不明な文章の場合は、判定を「質問の意図が分かりません（はい/いいえで答えられる形で聞いてください）」にしてください。
+3. 補足一言（comment）は、真相のネタバレにならない範囲で、プレイヤーの推理を少しだけ助ける短い一言（35文字以内）を添えてください。
+
+# 出力形式（必ずこのJSON形式のみで出力してください）
+{"verdict": "はい | いいえ | 関係ありません | 質問の意図が分かりません（はい/いいえで答えられる形で聞いてください）", "comment": "短い補足一言"}`;
+
+      const userPrompt = `【問題文】\n${currentProblem.statement}\n\n【真相】\n${currentProblem.truth}\n\n【プレイヤーの質問】\n${question}`;
+
+      try {
+        const rawText = await callGeminiWithRetry({
+          contents: [{ parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.2
+          }
+        });
+
+        const parsed = JSON.parse(rawText);
+        if (parsed && parsed.verdict) {
+          return {
+            verdict: parsed.verdict,
+            comment: parsed.comment || "",
+            source: "AI"
+          };
+        }
+        throw new Error("Invalid JSON structure");
+      } catch (e) {
+        // フォールバック：ローカル辞書から自動判定
+        return evaluateQuestionFallback(question);
+      }
+    }
+
+    /**
+     * オフライン・APIエラー時の質問フォールバック判定
+     */
+    function evaluateQuestionFallback(question) {
+      const q = question.trim();
+
+      // オープンクエスチョン簡易チェック
+      const openWords = ["なぜ", "どうして", "なに", "何", "誰", "どこ", "いつ", "どうやって", "教えて"];
+      const isOpen = openWords.some(w => q.includes(w)) && !q.includes("ですか") && !q.includes("ますか");
+      if (isOpen || q.length < 2) {
+        return {
+          verdict: "質問の意図が分かりません（はい/いいえで答えられる形で聞いてください）",
+          comment: "「〇〇ですか？」の形で聞いてみてください。",
+          source: "辞書"
+        };
+      }
+
+      // 想定質問キーワード辞書から検索
+      let bestMatch = null;
+      let maxHits = 0;
+
+      for (const entry of currentProblem.faq) {
+        let hits = 0;
+        for (const kw of entry.keywords) {
+          if (q.includes(kw)) hits++;
+        }
+        if (hits > maxHits) {
+          maxHits = hits;
+          bestMatch = entry;
+        }
+      }
+
+      if (bestMatch && maxHits > 0) {
+        return {
+          verdict: bestMatch.answer,
+          comment: bestMatch.note,
+          source: "辞書"
+        };
+      }
+
+      return {
+        verdict: "関係ありません",
+        comment: "その点は真相の核心には直接関係しないようです。別の角度から探ってみましょう。",
+        source: "辞書"
+      };
+    }
+
+    /**
+     * プレイヤーの最終推理（真相回答）を判定する
+     */
+    async function evaluateSolution(userTheory) {
+      const systemInstruction = `あなたは水平思考クイズ（ウミガメのスープ）の出題者です。
+【問題文】と【真相】をもとに、プレイヤーが提出した【推理】が真相の核心を捉えているか判定してください。
+
+# 判定基準
+- 「正解」: 真相の重要なトリック・理由・因果関係が概ね言い当てられている（細部の表現違いは許容する）。
+- 「惜しい」: 核心にかなり近づいているが、一番重要な決定打（なぜそうなったかの理由）が抜けている。
+- 「不正解」: 見当違い、または情報が足りていない。
+
+# 出力形式（必ずこのJSON形式のみで出力）
+{"status": "正解 | 惜しい | 不正解", "feedback": "プレイヤーへの講評（ネタバレしすぎないアドバイス、正解時は称賛の言葉）"}`;
+
+      const userPrompt = `【問題文】\n${currentProblem.statement}\n\n【真相】\n${currentProblem.truth}\n\n【プレイヤーの推理】\n${userTheory}`;
+
+      try {
+        const rawText = await callGeminiWithRetry({
+          contents: [{ parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.2
+          }
+        });
+        const parsed = JSON.parse(rawText);
+        if (parsed && parsed.status) {
+          return parsed;
+        }
+        throw new Error("Invalid JSON");
+      } catch (e) {
+        // フォールバック：キーワード一致率で判定
+        const hits = currentProblem.solutionKeywords.filter(kw => userTheory.includes(kw));
+        if (hits.length >= 2) {
+          return {
+            status: "正解",
+            feedback: "見事です！事件の核心となるキーワードと真相をしっかりと捉えています！"
+          };
+        } else if (hits.length === 1) {
+          return {
+            status: "惜しい",
+            feedback: `良い線いっています！（「${hits[0]}」の視点は合っています）。もう少し具体的に「なぜそうなったか」を言語化してみてください。`
+          };
+        } else {
+          return {
+            status: "不正解",
+            feedback: "まだ真相の決定打に届いていないようです。チャットでさらに質問を重ねて事実を絞り込みましょう！"
+          };
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. チャットUI & 質問送信ハンドラ
+    // =========================================================================
+    async function handleQuestionSubmit(e) {
+      e.preventDefault();
+      if (isProcessing || !currentProblem) return;
+
+      const input = document.getElementById('question-input');
+      const question = input.value.trim();
+      if (!question) return;
+
+      input.value = '';
+      isProcessing = true;
+      updateSendButtonState(true);
+
+      // ユーザー質問を追加
+      appendChatMessage({ role: 'user', text: question });
+      playSE('send');
+
+      // ローディング表示
+      const loadingId = appendLoadingBubble();
+
+      try {
+        const result = await evaluateQuestion(question);
+        removeLoadingBubble(loadingId);
+        appendChatMessage({
+          role: 'gm',
+          verdict: result.verdict,
+          text: result.comment,
+          source: result.source
+        });
+
+        // 判定結果に応じた効果音
+        if (result.verdict === 'はい') {
+          playSE('yes');
+        } else if (result.verdict === 'いいえ') {
+          playSE('no');
+        } else {
+          playSE('neutral');
+        }
+      } catch (err) {
+        removeLoadingBubble(loadingId);
+        appendChatMessage({
+          role: 'system',
+          text: '判定中にエラーが発生しました。もう一度お試しください。'
+        });
+      } finally {
+        isProcessing = false;
+        updateSendButtonState(false);
+        input.focus();
+      }
+    }
+
+    function updateSendButtonState(loading) {
+      const btn = document.getElementById('send-btn');
+      btn.disabled = loading;
+      btn.innerHTML = loading
+        ? `<svg class="w-4 h-4 animate-spin"><use href="#icon-rotate"/></svg><span>判定中</span>`
+        : `<span>質問する</span><svg class="w-3.5 h-3.5"><use href="#icon-send"/></svg>`;
+    }
+
+    function appendChatMessage(msg) {
+      chatHistory.push(msg);
+      const chatLog = document.getElementById('chat-log');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'animate-slide-up';
+
+      if (msg.role === 'system') {
+        wrapper.innerHTML = `
+          <div class="text-center my-1">
+            <span class="inline-block px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs text-slate-400">
+              ${escapeHtml(msg.text)}
+            </span>
+          </div>
+        `;
+      } else if (msg.role === 'user') {
+        wrapper.innerHTML = `
+          <div class="flex justify-end">
+            <div class="max-w-[82%] rounded-3xl rounded-tr-sm bg-gradient-to-br from-amber-400/25 to-orange-400/20 border border-amber-400/45 px-4 py-2.5 text-sm text-amber-50 shadow-sm">
+              ${escapeHtml(msg.text)}
+            </div>
+          </div>
+        `;
+      } else if (msg.role === 'gm') {
+        // 判定に応じたバッジカラー
+        let badgeClass = 'bg-slate-700 text-slate-200 border-slate-600';
+        let iconHtml = '<svg class="w-3.5 h-3.5"><use href="#icon-slash"/></svg>';
+
+        if (msg.verdict === 'はい') {
+          badgeClass = 'bg-emerald-400/20 text-emerald-300 border-emerald-400/50';
+          iconHtml = '<svg class="w-3.5 h-3.5"><use href="#icon-circle"/></svg>';
+        } else if (msg.verdict === 'いいえ') {
+          badgeClass = 'bg-rose-400/20 text-rose-300 border-rose-400/50';
+          iconHtml = '<svg class="w-3.5 h-3.5"><use href="#icon-close"/></svg>';
+        } else if (msg.verdict === '関係ありません') {
+          badgeClass = 'bg-sky-400/20 text-sky-300 border-sky-400/45';
+          iconHtml = '<svg class="w-3.5 h-3.5"><use href="#icon-slash"/></svg>';
+        } else {
+          badgeClass = 'bg-amber-400/20 text-amber-300 border-amber-400/45';
+          iconHtml = '<svg class="w-3.5 h-3.5"><use href="#icon-question"/></svg>';
+        }
+
+        wrapper.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-mystery-800 border border-indigo-400/35 flex items-center justify-center text-amber-300 shrink-0 mt-0.5 shadow-sm">
+              <svg class="w-4 h-4"><use href="#icon-detective"/></svg>
+            </div>
+            <div class="max-w-[85%] rounded-3xl rounded-tl-sm bg-mystery-800/95 border border-indigo-400/25 px-4 py-3 shadow-md space-y-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border text-xs sm:text-sm font-bold ${badgeClass}">
+                  ${iconHtml}
+                  <span>${escapeHtml(msg.verdict)}</span>
+                </span>
+                ${msg.source ? `<span class="text-[10px] text-indigo-300/60">[${msg.source}判定]</span>` : ''}
+              </div>
+              ${msg.text ? `<p class="text-xs sm:text-sm text-indigo-50/90 leading-relaxed">${escapeHtml(msg.text)}</p>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      chatLog.appendChild(wrapper);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function appendLoadingBubble() {
+      const id = 'loading-' + Date.now();
+      const chatLog = document.getElementById('chat-log');
+      const div = document.createElement('div');
+      div.id = id;
+      div.className = 'flex items-start gap-2.5 animate-fade-in';
+      div.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-mystery-800 border border-slate-700 flex items-center justify-center text-amber-400 shrink-0">
+          <svg class="w-4 h-4"><use href="#icon-detective"/></svg>
+        </div>
+        <div class="rounded-2xl rounded-tl-sm bg-mystery-800/80 border border-slate-700/60 px-4 py-3 text-xs text-slate-400 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce" style="animation-delay: 0.15s"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce" style="animation-delay: 0.3s"></span>
+          <span>出題者が考えています...</span>
+        </div>
+      `;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      return id;
+    }
+
+    function removeLoadingBubble(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+
+    // =========================================================================
+    // 6. ヒント・真相回答・ギブアップ機能
+    // =========================================================================
+    function updateHintBadge() {
+      if (!currentProblem) return;
+      document.getElementById('hint-count-badge').textContent = `(${unlockedHintsCount}/${currentProblem.hints.length})`;
+    }
+
+    function openHintModal() {
+      if (!currentProblem) return;
+      renderHintModalContent();
+      openModal('modal-hint');
+    }
+
+    function renderHintModalContent() {
+      const container = document.getElementById('hint-list-container');
+      const unlockBtn = document.getElementById('unlock-next-hint-btn');
+
+      container.innerHTML = currentProblem.hints.map((hintText, idx) => {
+        const isUnlocked = idx < unlockedHintsCount;
+        if (isUnlocked) {
+          return `
+            <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3.5 space-y-1 animate-fade-in">
+              <div class="text-xs font-bold text-amber-400">ヒント ${idx + 1}</div>
+              <p class="text-sm text-slate-200 leading-relaxed">${escapeHtml(hintText)}</p>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="rounded-xl bg-mystery-950 border border-slate-800 p-3.5 flex items-center justify-between text-slate-500">
+              <span class="text-xs font-bold">ヒント ${idx + 1}</span>
+              <span class="text-xs flex items-center gap-1"><svg class="w-3.5 h-3.5"><use href="#icon-lock"/></svg> 未解放</span>
+            </div>
+          `;
+        }
+      }).join('');
+
+      if (unlockedHintsCount >= currentProblem.hints.length) {
+        unlockBtn.classList.add('hidden');
+      } else {
+        unlockBtn.classList.remove('hidden');
+        unlockBtn.textContent = `ヒント ${unlockedHintsCount + 1} を解放する`;
+      }
+    }
+
+    function unlockNextHint() {
+      if (!currentProblem || unlockedHintsCount >= currentProblem.hints.length) return;
+      unlockedHintsCount++;
+      playSE('hint');
+      updateHintBadge();
+      renderHintModalContent();
+      appendChatMessage({
+        role: 'system',
+        text: `ヒント ${unlockedHintsCount} を解放しました。`
+      });
+    }
+
+    function openSolveModal() {
+      document.getElementById('solve-feedback').classList.add('hidden');
+      openModal('modal-solve');
+      setTimeout(() => document.getElementById('solve-input').focus(), 100);
+    }
+
+    async function submitSolution() {
+      const inputEl = document.getElementById('solve-input');
+      const theory = inputEl.value.trim();
+      if (!theory) {
+        showToast('推理内容を入力してください');
+        return;
+      }
+
+      const btn = document.getElementById('submit-solve-btn');
+      const feedbackEl = document.getElementById('solve-feedback');
+      btn.disabled = true;
+      btn.innerHTML = `<svg class="w-4 h-4 animate-spin"><use href="#icon-rotate"/></svg><span>判定中...</span>`;
+
+      try {
+        const res = await evaluateSolution(theory);
+
+        if (res.status === '正解') {
+          closeModal('modal-solve');
+          inputEl.value = '';
+          markProblemCleared(currentProblem.id);
+          showTruthModal(true, res.feedback);
+        } else {
+          feedbackEl.classList.remove('hidden');
+          if (res.status === '惜しい') {
+            feedbackEl.className = 'rounded-2xl p-3.5 text-xs sm:text-sm leading-relaxed bg-amber-400/15 border border-amber-400/40 text-amber-200';
+            feedbackEl.innerHTML = `<div class="font-bold mb-1 flex items-center gap-1.5"><svg class="w-4 h-4"><use href="#icon-sparkles"/></svg><span>判定：惜しい！</span></div>${escapeHtml(res.feedback)}`;
+          } else {
+            feedbackEl.className = 'rounded-2xl p-3.5 text-xs sm:text-sm leading-relaxed bg-rose-400/15 border border-rose-400/40 text-rose-200';
+            feedbackEl.innerHTML = `<div class="font-bold mb-1 flex items-center gap-1.5"><svg class="w-4 h-4"><use href="#icon-close"/></svg><span>判定：不正解</span></div>${escapeHtml(res.feedback)}`;
+          }
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg class="w-4 h-4"><use href="#icon-check"/></svg><span>この推理で判定する</span>`;
+      }
+    }
+
+    function openGiveupModal() {
+      openModal('modal-giveup');
+    }
+
+    function executeGiveup() {
+      closeModal('modal-giveup');
+      showTruthModal(false);
+    }
+
+    function markProblemCleared(problemId) {
+      if (!clearedIds.includes(problemId)) {
+        clearedIds.push(problemId);
+        saveProgressState();
+      }
+      document.getElementById('play-cleared-tag').classList.remove('hidden');
+    }
+
+    function showTruthModal(isCleared, feedbackText = '') {
+      const headerEl = document.getElementById('truth-badge-header');
+      const truthEl = document.getElementById('truth-full-text');
+
+      if (isCleared) {
+        playSE('clear');
+        headerEl.innerHTML = `
+          <div class="w-14 h-14 rounded-full bg-amber-500/20 border-2 border-amber-400 text-amber-400 flex items-center justify-center mx-auto shadow-lg shadow-amber-500/20">
+            <svg class="w-7 h-7"><use href="#icon-crown"/></svg>
+          </div>
+          <h3 class="font-serif font-extrabold text-2xl text-amber-400 tracking-wider">真相解明！</h3>
+          <p class="text-xs sm:text-sm text-emerald-300">${escapeHtml(feedbackText || '見事、事件の謎を解き明かしました！')}</p>
+        `;
+        appendChatMessage({
+          role: 'system',
+          text: `🎉 見事正解！事件「${currentProblem.title}」の真相を解明しました！`
+        });
+      } else {
+        playSE('giveup');
+        headerEl.innerHTML = `
+          <div class="w-12 h-12 rounded-full bg-slate-800 border border-slate-600 text-slate-300 flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6"><use href="#icon-book"/></svg>
+          </div>
+          <h3 class="font-serif font-bold text-xl text-slate-200">ギブアップ - 真相開示 -</h3>
+          <p class="text-xs text-slate-400">今回の事件の真相は以下の通りでした。</p>
+        `;
+        appendChatMessage({
+          role: 'system',
+          text: `ギブアップを選択し、真相を確認しました。`
+        });
+      }
+
+      truthEl.textContent = currentProblem.truth;
+      openModal('modal-truth');
+    }
+
+    // =========================================================================
+    // 7. ユーティリティ（モーダル制御・リセット・エスケープ）
+    // =========================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      openModal('modal-reset');
+    }
+
+    function executeResetProgress() {
+      clearedIds = [];
+      attemptCounts = {};
+      saveProgressState();
+      closeModal('modal-reset');
+      renderProblemList();
+      showToast('クリア記録と挑戦回数をリセットしました');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
